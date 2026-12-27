@@ -1,4 +1,4 @@
-# Autopilot Labs marketing site — robots.txt
+# Eraproof marketing site — robots.txt
 # https://autopilotlabs.io
 # Generated 2026-04-16
 
