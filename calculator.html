@@ -5,19 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculator — Autopilot Labs · What automating with AI would cost you</title>
 <meta name="description" content="Adjust the sliders. We'll show you the monthly bill against your current human baseline, with real rates from our published rate card.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Autopilot Labs">
+<meta property="og:title" content="Calculator — Autopilot Labs · What automating with AI would cost you">
+<meta property="og:description" content="Adjust the sliders. We'll show you the monthly bill against your current human baseline, with real rates from our published rate card.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F9D58">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/site.css?v=27">
-<link rel="stylesheet" href="assets/motion.css?v=2">
+<link rel="stylesheet" href="assets/app.css?v=11">
 <style>
+/* map the calculator's original tokens onto the shared design system */
+:root {
+  --accent: var(--acc); --accent-fg: #fff; --accent-soft: var(--acc-soft);
+  --line-accent: var(--acc-line); --line-strong: var(--line-2);
+  --paper: var(--bg); --paper-2: var(--bg-soft); --paper-3: var(--bg-soft-2);
+  --muted-2: var(--muted);
+  --font-display: var(--sans); --font-mono: var(--sans);
+}
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+.hero-coord { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+.hero-coord .line { flex: 1 1 40px; height: 1px; background: var(--line); }
 /* ====== calculator-specific ====== */
 .calc-hero {
   padding: clamp(4.5rem, 10vw, 8rem) 0 clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--line);
 }
 .calc-hero h1 {
-  font-size: clamp(48px, 8vw, 120px);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: clamp(38px, 5.4vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   max-width: 18ch;
   margin-bottom: 2rem;
   font-weight: 500;
@@ -67,7 +83,7 @@
   content: '';
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(0,82,255,0.05), transparent 55%);
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(15,157,88,0.05), transparent 55%);
   pointer-events: none;
 }
 .calc-out > * { position: relative; z-index: 2; }
@@ -79,7 +95,7 @@
 }
 .calc-head .label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
@@ -87,7 +103,7 @@
 }
 .calc-head .meta {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--accent);
   text-transform: uppercase;
@@ -97,14 +113,14 @@
 .field { display: flex; flex-direction: column; gap: 0.55rem; }
 .field-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 500;
   display: flex; justify-content: space-between; align-items: baseline;
 }
-.field-label .hint { color: var(--accent); font-size: 10px; letter-spacing: 0.08em; }
+.field-label .hint { color: var(--accent); font-size: 11px; letter-spacing: 0.08em; }
 
 .select, .input-text {
   width: 100%;
@@ -153,7 +169,7 @@
 }
 .slider-row .range {
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -194,7 +210,7 @@
   display: flex; justify-content: space-between;
   margin-top: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--muted-2);
   letter-spacing: 0.08em;
 }
@@ -210,7 +226,7 @@
 .chip {
   position: relative;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
@@ -252,7 +268,7 @@
 /* ===== Outputs ===== */
 .out-kicker {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
@@ -348,7 +364,7 @@
 .chart-head {
   display: flex; justify-content: space-between; align-items: baseline;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -384,7 +400,7 @@
 .deal-cell:last-child { border-right: 0; padding-right: 0; }
 .deal-k {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -401,7 +417,7 @@
 .deal-v.accent { color: var(--accent); }
 .deal-foot {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--muted-2);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -461,7 +477,7 @@
 .acc-q:hover { color: var(--accent); }
 .acc-q .n {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: var(--accent);
   font-weight: 500;
@@ -517,7 +533,7 @@
   content: '';
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 60% 40% at 10% 100%, rgba(0,82,255,0.12), transparent 55%);
+    radial-gradient(ellipse 60% 40% at 10% 100%, rgba(15,157,88,0.12), transparent 55%);
   pointer-events: none;
 }
 .calc-cta-inner {
@@ -537,7 +553,7 @@
   margin-bottom: 1.5rem;
   max-width: 18ch;
 }
-.calc-cta h2 em { color: #4A8BFF; font-style: normal; font-weight: 500; }
+.calc-cta h2 em { color: #34D399; font-style: normal; font-weight: 500; }
 .calc-cta p {
   font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.55;
@@ -547,8 +563,8 @@
 }
 .calc-cta .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .calc-cta .btn { background: transparent; border-color: rgba(255,255,255,0.28); color: var(--paper); }
-.calc-cta .btn:hover { background: #4A8BFF; border-color: #4A8BFF; color: var(--ink); }
-.calc-cta .btn-primary { background: #4A8BFF; border-color: #4A8BFF; color: var(--ink); }
+.calc-cta .btn:hover { background: #34D399; border-color: #34D399; color: var(--ink); }
+.calc-cta .btn-primary { background: #34D399; border-color: #34D399; color: var(--ink); }
 .calc-cta .btn-primary:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 .calc-cta-side {
   border-left: 1px solid rgba(255,255,255,0.14);
@@ -556,7 +572,7 @@
 }
 .calc-cta-side .k {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.5);
@@ -567,13 +583,13 @@
   font-size: clamp(44px, 6vw, 88px);
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: #4A8BFF;
+  color: #34D399;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.5rem;
 }
 .calc-cta-side .v .unit { color: rgba(255,255,255,0.45); font-size: 0.32em; margin-left: 6px; letter-spacing: 0; font-family: var(--font-mono); }
-.calc-cta-side .foot {
+.calc-cta-side .cta-note {
   font-family: var(--font-mono);
   font-size: 11px;
   color: rgba(255,255,255,0.55);
@@ -615,7 +631,7 @@
   .out-row { grid-template-columns: 1fr; gap: 0.25rem; }
   .out-row .v { font-size: 18px; }
   .chart-head { flex-wrap: wrap; gap: 0.5rem; }
-  .chart-head .legend { flex-wrap: wrap; gap: 0.5rem; font-size: 10px; }
+  .chart-head .legend { flex-wrap: wrap; gap: 0.5rem; font-size: 11px; }
   .calc-cta .actions .btn { width: 100%; justify-content: center; }
   .calc-hero h1 { font-size: clamp(34px, 10vw, 44px); }
 }
@@ -630,95 +646,45 @@
   .calc-cta h2 { font-size: clamp(30px, 10vw, 44px); }
   .calc-cta-side .v { font-size: clamp(36px, 12vw, 52px); }
 }
+.assumptions-head h2, .calc-cta h2 { line-height: 1.1; }
+.calc-cta { background: var(--ink-bg); }
+.calc-cta .btn-primary { color: #06281A; }
 </style>
 </head>
 <body>
 <div class="scroll-prog" aria-hidden="true"></div>
 
 <!-- ========== TOPBAR ========== -->
-<header class="topbar">
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-item"><span class="tup">Global</span> · Always-on · 24/7 · Multi-region</span>
-      <span class="ticker-item">Healthcare · <span class="tup">patient intake</span> · refill voice</span>
-      <span class="ticker-item">Legal · <span class="tup">discovery</span> · matter-status voice</span>
-      <span class="ticker-item">Finance · <span class="tup">reconciliation</span> · AR collections voice</span>
-      <span class="ticker-item">Voice desk · <span class="tup">multilingual</span> · &lt; 2 rings</span>
-      <span class="ticker-item">Real estate · <span class="tup">enquiry</span> · inspection voice</span>
-      <span class="ticker-item">E-commerce · <span class="tup">refunds</span> · WISMO voice</span>
-      <span class="ticker-item">HR · <span class="tup">shortlist</span> · phone-screener voice</span>
-      <span class="ticker-item">Marketing · <span class="tup">briefs</span> · outbound SDR voice</span>
-      <span class="ticker-item">Manufacturing · <span class="tup">QA</span> · supplier-chase voice</span>
-      <span class="ticker-item">Education · <span class="tup">admissions</span> · student voice</span>
-      <span class="ticker-item">Insurance · <span class="tup">claims triage</span> · FNOL voice</span>
-      <span class="ticker-item">Hospitality · <span class="tup">booking</span> · concierge voice</span>
-      <span class="ticker-item">Logistics · <span class="tup">dispatch</span> · driver voice</span>
-      <span class="ticker-item">Public safety · <span class="tup">case files</span> · evidence inventory</span>
-      <span class="ticker-item"><span class="tup">Workflow-first</span> · per-outcome pricing</span>
-      <span class="ticker-item"><span class="tup">Global</span> · Always-on · 24/7 · Multi-region</span>
-      <span class="ticker-item">Healthcare · <span class="tup">patient intake</span> · refill voice</span>
-      <span class="ticker-item">Legal · <span class="tup">discovery</span> · matter-status voice</span>
-      <span class="ticker-item">Finance · <span class="tup">reconciliation</span> · AR collections voice</span>
-      <span class="ticker-item">Voice desk · <span class="tup">multilingual</span> · &lt; 2 rings</span>
-      <span class="ticker-item">Real estate · <span class="tup">enquiry</span> · inspection voice</span>
-      <span class="ticker-item">E-commerce · <span class="tup">refunds</span> · WISMO voice</span>
-      <span class="ticker-item">HR · <span class="tup">shortlist</span> · phone-screener voice</span>
-      <span class="ticker-item">Marketing · <span class="tup">briefs</span> · outbound SDR voice</span>
-      <span class="ticker-item">Manufacturing · <span class="tup">QA</span> · supplier-chase voice</span>
-      <span class="ticker-item">Education · <span class="tup">admissions</span> · student voice</span>
-      <span class="ticker-item">Insurance · <span class="tup">claims triage</span> · FNOL voice</span>
-      <span class="ticker-item">Hospitality · <span class="tup">booking</span> · concierge voice</span>
-      <span class="ticker-item">Logistics · <span class="tup">dispatch</span> · driver voice</span>
-      <span class="ticker-item">Public safety · <span class="tup">case files</span> · evidence inventory</span>
-      <span class="ticker-item"><span class="tup">Workflow-first</span> · per-outcome pricing</span>
-    </div>
-  </div>
-  <div class="topbar-inner">
-    <a href="index.html" class="brand">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="currentColor"/><rect x="15" y="15" width="6" height="6" fill="#0052FF"/></svg></span>
-      <span class="brand-name">AUTOPILOT LABS</span><span class="brand-dot">.</span>
-    </a>
-    <nav class="primary-nav" aria-label="Primary"><a href="what-is.html" data-nav="what-is" class="nav-explainer">What is an AI agent?</a>      <a href="solutions.html" data-nav="solutions">Solutions</a>
-      <a href="cases.html" data-nav="cases">Achieve</a>
-      <a href="demo.html" data-nav="demo">Demo</a>
-      <a href="pricing.html" data-nav="pricing">Pricing</a>
-      <a href="process.html" data-nav="process">Process</a>
-      <a href="about.html" data-nav="about">About</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">A</span> Autopilot&nbsp;Labs</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="enterprise.html" class="is-accent">Enterprise</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="cases.html">Cases</a>
+      <a href="demo.html">Demo</a>
+      <a href="pricing.html" style="background:var(--bg-soft);color:var(--ink)">Pricing</a>
+      <a href="about.html">About</a>
     </nav>
-    <div class="topbar-cta">
-      <span class="status-pill"><span class="status-dot"></span> <span data-clock>—</span></span>
-      <a href="contact.html" class="btn btn-primary btn-sm btn-cta-desktop">Book audit <span class="arrow">↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-        <span class="bar b1" aria-hidden="true"></span>
-        <span class="bar b2" aria-hidden="true"></span>
-        <span class="bar b3" aria-hidden="true"></span>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-primary">Book a free audit</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg class="nt-b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg><svg class="nt-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
-    <div></div>
-    <div class="mobile-nav-inner">
-      <div class="mnav-group">
-        <h5>Work</h5>
-        <ul class="mnav-list">
-          <li><a href="what-is.html" data-nav="what-is">What is an AI agent? <span class="ar">→</span></a></li>
-          <li><a href="solutions.html" data-nav="solutions">Solutions <span class="ar">→</span></a></li>
-          <li><a href="cases.html" data-nav="cases">What you can achieve <span class="ar">→</span></a></li>
-          <li><a href="demo.html" data-nav="demo">Live demo <span class="ar">→</span></a></li>
-          <li><a href="pricing.html" data-nav="pricing">Pricing &amp; calculator <span class="ar">→</span></a></li>
-          <li><a href="process.html" data-nav="process">Process <span class="ar">→</span></a></li>
-          <li><a href="about.html" data-nav="about">About <span class="ar">→</span></a></li>
-          <li><a href="contact.html" data-nav="contact">Contact <span class="ar">→</span></a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="mobile-nav-foot">
-      <a href="contact.html" class="btn btn-primary btn-lg">Book a free audit <span class="arrow">↗</span></a>
-      <div class="mfoot-meta">
-        <span>Global · 24/7 · <span data-clock>—</span></span>
-        <a href="mailto:enquires@autopilotlabs.io">enquires@autopilotlabs.io</a>
-      </div>
-    </div>
+  <nav class="msheet" id="msheet" aria-label="Mobile">
+    <a href="enterprise.html">Enterprise services <span class="ar">→</span></a>
+    <a href="what-is.html">What is an AI agent? <span class="ar">→</span></a>
+    <a href="solutions.html">Solutions <span class="ar">→</span></a>
+    <a href="cases.html">Cases <span class="ar">→</span></a>
+    <a href="demo.html">Demo <span class="ar">→</span></a>
+    <a href="pricing.html">Pricing &amp; calculator <span class="ar">→</span></a>
+    <a href="process.html">Process <span class="ar">→</span></a>
+    <a href="about.html">About <span class="ar">→</span></a>
+    <a href="contact.html">Contact <span class="ar">→</span></a>
+    <a href="contact.html" class="btn btn-primary btn-lg">Book a free audit</a>
+    <a class="ms-mail" href="mailto:enquires@autopilotlabs.io">enquires@autopilotlabs.io</a>
   </nav>
 </header>
 
@@ -938,16 +904,16 @@
               <line x1="120" y1="140" x2="600" y2="140" stroke="rgba(9,9,11,0.18)" stroke-width="1"/>
 
               <!-- label: without -->
-              <text x="0" y="44" font-family="JetBrains Mono, monospace" font-size="10" fill="#09090B" font-weight="500">Without</text>
-              <text x="0" y="58" font-family="JetBrains Mono, monospace" font-size="9" fill="#71717A" letter-spacing="0.08em">HUMAN BASELINE</text>
+              <text x="0" y="44" font-family="Inter, sans-serif" font-size="11" fill="#09090B" font-weight="500">Without</text>
+              <text x="0" y="58" font-family="Inter, sans-serif" font-size="11" fill="#71717A" letter-spacing="0.08em">HUMAN BASELINE</text>
               <rect x="120" y="34" width="450" height="32" fill="#09090B" data-calc-bar-hum/>
               <text x="580" y="55" font-family="Inter, sans-serif" font-size="14" fill="#09090B" font-weight="500" text-anchor="end" data-calc-bar-hum-lbl>A$90,000</text>
 
               <!-- label: with -->
-              <text x="0" y="114" font-family="JetBrains Mono, monospace" font-size="10" fill="#0052FF" font-weight="500">With</text>
-              <text x="0" y="128" font-family="JetBrains Mono, monospace" font-size="9" fill="#71717A" letter-spacing="0.08em">AUTOPILOT LABS</text>
-              <rect x="120" y="104" width="122" height="32" fill="#0052FF" data-calc-bar-agx/>
-              <text x="252" y="125" font-family="Inter, sans-serif" font-size="14" fill="#0052FF" font-weight="500" data-calc-bar-agx-lbl>A$24,438</text>
+              <text x="0" y="114" font-family="Inter, sans-serif" font-size="11" fill="#0F9D58" font-weight="500">With</text>
+              <text x="0" y="128" font-family="Inter, sans-serif" font-size="11" fill="#71717A" letter-spacing="0.08em">AUTOPILOT LABS</text>
+              <rect x="120" y="104" width="122" height="32" fill="#0F9D58" data-calc-bar-agx/>
+              <text x="252" y="125" font-family="Inter, sans-serif" font-size="14" fill="#0F9D58" font-weight="500" data-calc-bar-agx-lbl>A$24,438</text>
             </svg>
           </div>
 
@@ -978,7 +944,7 @@
       </div>
 
       <!-- sub-note -->
-      <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase;">
+      <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase;">
         <span>◆ Rates synced from our Q2 2026 rate card · updated weekly</span>
         <span>FX · AUD 1.0 / USD 0.65 / GBP 0.52 · indicative only</span>
       </div>
@@ -1110,8 +1076,8 @@
     <div class="container">
       <div class="calc-cta-inner reveal">
         <div>
-          <div class="eyebrow accent" style="color:#4A8BFF;margin-bottom:1.25rem;">
-            <span style="background:#4A8BFF;"></span>Numbers check out?
+          <div class="eyebrow accent" style="color:#34D399;margin-bottom:1.25rem;">
+            <span style="background:#34D399;"></span>Numbers check out?
           </div>
           <h2>Book a free <em>workflow audit</em>.</h2>
           <p>Ten working days inside your team. We map one workflow end-to-end, price it against the numbers you just ran, and show you the delta. If we can't find anything worth shipping, you walk away with the audit. On us.</p>
@@ -1123,7 +1089,7 @@
         <div class="calc-cta-side">
           <div class="k">◆ Your projected year-1 savings</div>
           <div class="v"><span class="cur" style="font-size:0.38em;vertical-align:38%;color:rgba(255,255,255,0.4);font-family:var(--font-mono);" data-calc-cur-sym>A$</span><span data-calc-cta-yr>786,744</span></div>
-          <p class="foot">Static-volume projection, current sliders. Actuals trend higher as your team redeploys to higher-value work.</p>
+          <p class="cta-note">Static-volume projection, current sliders. Actuals trend higher as your team redeploys to higher-value work.</p>
         </div>
       </div>
     </div>
@@ -1131,56 +1097,56 @@
 </main>
 
 <!-- ========== FOOTER ========== -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h3>Agents that<br><em>finish</em>.</h3>
-        <p>Autopilot Labs is a global AI workflow studio. We build vertical agents for regulated industries — and custom-build a new vertical when yours isn't on the shelf — with an always-on multilingual voice desk (Arabic, English and your customers' languages). We bill per completed outcome. Not per seat. Not per token.</p>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-min">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-mark">A</span> Autopilot&nbsp;Labs</a>
+        <p class="foot-tag">AI agents, legacy modernisation, data migration and quantum-safe security — delivered end to end by one accountable team.</p>
       </div>
-      <div class="footer-col">
-        <h5>Company</h5>
-        <ul>
-          <li><a href="solutions.html">Solutions</a></li>
-          <li><a href="process.html">Process</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="cases.html">Case studies</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Verticals</h5>
-        <ul>
-          <li><a href="solutions.html#healthcare">Healthcare</a></li>
-          <li><a href="solutions.html#legal">Legal</a></li>
-          <li><a href="solutions.html#finance">Finance</a></li>
-          <li><a href="solutions.html#real-estate">Real estate</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Office</h5>
-        <ul>
-          <li><a href="#">Global · Remote-first</a></li>
-          <li><a href="mailto:enquires@autopilotlabs.io">enquires@autopilotlabs.io</a></li>
-        </ul>
-      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="what-is.html">What is an AI agent?</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="enterprise.html">Enterprise</a>
+        <a href="cases.html">Cases</a>
+        <a href="demo.html">Demo</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="process.html">Process</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn-ghost foot-mail" href="mailto:enquires@autopilotlabs.io">enquires@autopilotlabs.io</a>
     </div>
-    <div class="footer-bottom">
-      <div class="left">
-        <span>© 2026 Autopilot Labs Pty Ltd</span>
-      </div>
-      <div class="right">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">SLA</a>
-        <span>v. 4.6 · build 2026.Q2</span>
-      </div>
+    <div class="foot-bottom">
+      <div class="left">© 2026 Autopilot Labs · Global · Remote-first · 24/7 delivery</div>
+      <div class="right"><a href="mailto:enquires@autopilotlabs.io?subject=Privacy%20policy%20request">Privacy</a><a href="mailto:enquires@autopilotlabs.io?subject=Terms%20request">Terms</a><a href="mailto:enquires@autopilotlabs.io?subject=SLA%20request">SLA</a></div>
     </div>
   </div>
 </footer>
 
-<script src="assets/site.js?v=27"></script>
+<script>
+/* mobile nav */
+(function(){
+  var t = document.getElementById('navToggle'), s = document.getElementById('msheet');
+  if(!t||!s) return;
+  t.addEventListener('click', function(){
+    var open = s.classList.toggle('open');
+    t.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('lock', open);
+  });
+  s.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ s.classList.remove('open'); document.body.classList.remove('lock'); t.setAttribute('aria-expanded','false'); }); });
+})();
+
+/* reveal on scroll */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 
 <script>
 /* ================================================================

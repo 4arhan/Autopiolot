@@ -299,21 +299,21 @@ em { font-style: normal; color: var(--acc); font-weight: 600; }
   padding: 11px 16px;
 }
 .console-head {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--muted);
   border-bottom: 1px solid var(--line); background: var(--bg-soft-2);
 }
 .console-row { border-bottom: 1px solid var(--line-faint); font-size: 13.5px; }
 .console-row .t { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .console-row .w { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.console-row .w span { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+.console-row .w span { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
 .console-row .p { text-align: right; font-weight: 600; color: var(--acc-3); font-variant-numeric: tabular-nums; }
-.console-row .s { text-align: right; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--acc-3); }
+.console-row .s { text-align: right; font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--acc-3); }
 .console-foot {
   display: flex; justify-content: space-between; align-items: center;
   padding: 11px 16px; background: var(--bg-soft-2);
   border-top: 1px solid var(--line);
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--muted);
 }
 .console-foot a { color: var(--acc-3); font-weight: 600; }
@@ -780,4 +780,34 @@ html { text-size-adjust: 100%; } /* stop Android Chrome font-boosting */
 @media (max-width: 920px) {
   .msheet.open > *:nth-child(11) { animation-delay: .33s; }
   .msheet.open > *:nth-child(12) { animation-delay: .36s; }
+}
+
+/* === Mobile menu CTA: .msheet a resets background, so restate the button === */
+@media (max-width: 920px) {
+  .msheet a.btn-primary { background: var(--acc); color: #fff; justify-content: center; border-radius: var(--r-pill); }
+  .msheet a.btn-primary:active { background: var(--acc-3); }
+}
+
+/* === Long card lists become swipe rows on phones ======= */
+@media (max-width: 640px) {
+  .grid-3:has(> :nth-child(4)):not(.steps),
+  .grid-4:has(> :nth-child(5)):not(.steps) {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--pad) * -1);
+    padding: 4px var(--pad) 14px;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .grid-3:has(> :nth-child(4)):not(.steps)::-webkit-scrollbar,
+  .grid-4:has(> :nth-child(5)):not(.steps)::-webkit-scrollbar { display: none; }
+  .grid-3:has(> :nth-child(4)):not(.steps) > *,
+  .grid-4:has(> :nth-child(5)):not(.steps) > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
 }

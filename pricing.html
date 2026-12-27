@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — Autopilot Labs · Pay per outcome, not per token</title>
 <meta name="description" content="Autopilot Labs pricing: pay per finished, SLA-passing outcome — never per seat or token. Published AUD rate card, three plans, and a free two-week audit to price your workflow.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Autopilot Labs">
+<meta property="og:title" content="Pricing — Autopilot Labs · Pay per outcome, not per token">
+<meta property="og:description" content="Autopilot Labs pricing: pay per finished, SLA-passing outcome — never per seat or token. Published AUD rate card, three plans, and a free two-week audit to price your workflow.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F9D58">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/app.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=11">
 <style>
 /* Rate-card table */
 .rates { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
@@ -384,7 +390,7 @@
     </div>
     <div class="foot-bottom">
       <div class="left">© 2026 Autopilot Labs · Global · Remote-first · 24/7 delivery</div>
-      <div class="right"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">SLA</a></div>
+      <div class="right"><a href="mailto:enquires@autopilotlabs.io?subject=Privacy%20policy%20request">Privacy</a><a href="mailto:enquires@autopilotlabs.io?subject=Terms%20request">Terms</a><a href="mailto:enquires@autopilotlabs.io?subject=SLA%20request">SLA</a></div>
     </div>
   </div>
 </footer>
@@ -408,7 +414,7 @@
   if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   els.forEach(function(e){ io.observe(e); });
 })();
 </script>

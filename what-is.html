@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>What is an AI agent? — Autopilot Labs</title>
 <meta name="description" content="A plain-English explainer: what a vertical AI agent is, how it differs from a chatbot, a copilot or a raw LLM API, what's inside one, and why businesses are switching to per-outcome AI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Autopilot Labs">
+<meta property="og:title" content="What is an AI agent? — Autopilot Labs">
+<meta property="og:description" content="A plain-English explainer: what a vertical AI agent is, how it differs from a chatbot, a copilot or a raw LLM API, what's inside one, and why businesses are switching to per-outcome AI.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F9D58">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/app.css?v=9">
+<link rel="stylesheet" href="assets/app.css?v=11">
 <style>
 /* page-specific: comparison spec rows + FAQ */
 .spec{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:2px}
 .spec li{font-size:14px;line-height:1.5;color:var(--ink-3)}
-.spec li b{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+.spec li b{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
 .us-card{background:var(--acc-soft);border-color:var(--acc-line)}
 .us-card .spec li{color:var(--ink-2)}
 .us-card .spec li b{color:var(--acc-3)}
@@ -299,7 +305,7 @@
     </div>
     <div class="foot-bottom">
       <div class="left">© 2026 Autopilot Labs · Global · Remote-first · 24/7 delivery</div>
-      <div class="right"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">SLA</a></div>
+      <div class="right"><a href="mailto:enquires@autopilotlabs.io?subject=Privacy%20policy%20request">Privacy</a><a href="mailto:enquires@autopilotlabs.io?subject=Terms%20request">Terms</a><a href="mailto:enquires@autopilotlabs.io?subject=SLA%20request">SLA</a></div>
     </div>
   </div>
 </footer>
@@ -323,7 +329,7 @@
   if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   els.forEach(function(e){ io.observe(e); });
 })();
 </script>
