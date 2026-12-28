@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Sora:wght@300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=12">
+<link rel="stylesheet" href="assets/app.css?v=13">
 </head>
 <body>
 
@@ -539,10 +539,10 @@
       </div>
 
       <div class="grid grid-4 reveal" style="gap:1px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);overflow:hidden">
-        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per answered · A$0.38</div><h3 style="color:#fff;font-size:17px;margin-top:8px">Inbound receptionist</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">24/7 greet · route · capture</p></div>
-        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per meeting · A$38</div><h3 style="color:#fff;font-size:17px;margin-top:8px">Outbound SDR</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">List → meeting booked</p></div>
-        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per resolved · A$1.80</div><h3 style="color:#fff;font-size:17px;margin-top:8px">Tier-1 support</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">KB · deflect · warm-transfer</p></div>
-        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per FNOL · A$6.80</div><h3 style="color:#fff;font-size:17px;margin-top:8px">FNOL claims intake</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">First-notice-of-loss · scored</p></div>
+        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per answered</div><h3 style="color:#fff;font-size:17px;margin-top:8px">Inbound receptionist</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">24/7 greet · route · capture</p></div>
+        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per meeting</div><h3 style="color:#fff;font-size:17px;margin-top:8px">Outbound SDR</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">List → meeting booked</p></div>
+        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per resolved</div><h3 style="color:#fff;font-size:17px;margin-top:8px">Tier-1 support</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">KB · deflect · warm-transfer</p></div>
+        <div style="background:var(--ink-bg);padding:22px"><div class="note" style="color:var(--acc-2)">per FNOL</div><h3 style="color:#fff;font-size:17px;margin-top:8px">FNOL claims intake</h3><p style="color:rgba(234,242,238,0.6);font-size:13.5px;margin-top:6px">First-notice-of-loss · scored</p></div>
       </div>
       <div class="center" style="margin-top:28px">
         <a href="cases.html" class="btn btn-light btn-lg">See all 16 voice SKUs <span class="ar">↗</span></a>
@@ -731,33 +731,33 @@
   var list = document.getElementById('ledger');
   if(!list) return;
   var pool = [
-    {w:'Patient intake normaliser',s:'Healthcare',p:'A$1.80'},
-    {w:'Prior-auth packet',s:'Healthcare',p:'A$6.40'},
-    {w:'ICD / CPT coder',s:'Healthcare',p:'A$2.20'},
-    {w:'Discovery tagger',s:'Legal',p:'A$68'},
-    {w:'Lease abstractor',s:'Legal',p:'A$14'},
-    {w:'Reconciliation entry',s:'Finance',p:'A$0.41'},
-    {w:'Month-end draft',s:'Finance',p:'A$240'},
-    {w:'Inbound receptionist',s:'Voice · EN',p:'A$0.38'},
-    {w:'AR collections voice',s:'Voice · ES',p:'A$12'},
-    {w:'Chargeback evidence pack',s:'E-commerce',p:'A$22'},
-    {w:'CV shortlister',s:'HR & hiring',p:'A$0.60'},
-    {w:'Phone-screener voice',s:'Voice · ZH',p:'A$5.80'},
-    {w:'Appointment booker voice',s:'Voice · AR',p:'A$1.60'},
-    {w:'Listing copywriter',s:'Real estate',p:'A$4.40'},
-    {w:'Refund resolution',s:'E-commerce',p:'A$3.80'},
-    {w:'FNOL claims intake',s:'Insurance',p:'A$6.80'},
-    {w:'Hotel booking voice',s:'Voice · JA',p:'A$1.60'},
-    {w:'Dispatch voice',s:'Voice · VI',p:'A$0.42'},
-    {w:'POD exception packet',s:'Logistics',p:'A$3.60'},
-    {w:'Translation hotline',s:'Voice · FR',p:'A$0.28'}
+    {w:'Patient intake normaliser',s:'Healthcare'},
+    {w:'Prior-auth packet',s:'Healthcare'},
+    {w:'ICD / CPT coder',s:'Healthcare'},
+    {w:'Discovery tagger',s:'Legal'},
+    {w:'Lease abstractor',s:'Legal'},
+    {w:'Reconciliation entry',s:'Finance'},
+    {w:'Month-end draft',s:'Finance'},
+    {w:'Inbound receptionist',s:'Voice · EN'},
+    {w:'AR collections voice',s:'Voice · ES'},
+    {w:'Chargeback evidence pack',s:'E-commerce'},
+    {w:'CV shortlister',s:'HR & hiring'},
+    {w:'Phone-screener voice',s:'Voice · ZH'},
+    {w:'Appointment booker voice',s:'Voice · AR'},
+    {w:'Listing copywriter',s:'Real estate'},
+    {w:'Refund resolution',s:'E-commerce'},
+    {w:'FNOL claims intake',s:'Insurance'},
+    {w:'Hotel booking voice',s:'Voice · JA'},
+    {w:'Dispatch voice',s:'Voice · VI'},
+    {w:'POD exception packet',s:'Logistics'},
+    {w:'Translation hotline',s:'Voice · FR'}
   ];
   function now(){ var d=new Date(), p=function(n){return String(n).padStart(2,'0');}; return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
   function add(){
     var r = pool[Math.floor(Math.random()*pool.length)];
     var li = document.createElement('li');
     li.className = 'console-row';
-    li.innerHTML = '<span class="t">'+now()+'</span><span class="w">'+r.w+'<span>'+r.s+'</span></span><span class="p">'+r.p+'</span><span class="s">✓ Pass</span>';
+    li.innerHTML = '<span class="t">'+now()+'</span><span class="w">'+r.w+'<span>'+r.s+'</span></span><span class="s">✓ Pass</span>';
     list.insertBefore(li, list.firstChild);
     while(list.children.length > 4) list.removeChild(list.lastChild);
   }

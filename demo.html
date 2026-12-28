@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Sora:wght@300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=12">
+<link rel="stylesheet" href="assets/app.css?v=13">
 <style>
 .demo-shell{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}
 @media (max-width:980px){.demo-shell{grid-template-columns:1fr}}
@@ -202,7 +202,7 @@
       <div class="metrics reveal">
         <div class="metric"><div class="mk">Time to outcome</div><div class="mv" id="mTime">—</div></div>
         <div class="metric"><div class="mk">Human time saved</div><div class="mv" id="mSaved">—</div></div>
-        <div class="metric"><div class="mk">Outcome billed</div><div class="mv" id="mBilled"><em>—</em></div></div>
+        <div class="metric"><div class="mk">Outcomes shipped</div><div class="mv" id="mBilled"><em>—</em></div></div>
       </div>
     </div>
   </section>
@@ -343,7 +343,7 @@
     voice: {
       url: 'eraproof ops / live / voice-inbound',
       note: 'Healthcare · multilingual voice desk',
-      time: '54 sec', saved: '6 min', billed: 'A$1.60',
+      time: '54 sec', saved: '6 min',
       lines: [
         {t:'09:42:08', k:'sys', body:'Inbound call · MetroHealth clinic · caller-id matched to <strong>Priya N.</strong> (DOB on file)'},
         {t:'09:42:09', k:'agent', body:"Hi, MetroHealth clinic — you're speaking with the assistant. I can see you're calling from Priya's number. How can I help?"},
@@ -357,13 +357,13 @@
         {t:'09:42:36', k:'you', body:"No, that's perfect, thanks."},
         {t:'09:42:37', k:'agent', body:"You're welcome. Take care, Priya."},
         {t:'09:42:38', k:'sys', body:'Call ended · transcript filed · SLA: under 60 sec ✓'},
-        {t:'',  k:'win', body:'<strong>Outcome shipped:</strong> 1 appointment reschedule', price:'A$1.60'}
+        {t:'',  k:'win', body:'<strong>Outcome shipped:</strong> 1 appointment reschedule'}
       ]
     },
     support: {
       url: 'eraproof ops / live / support-ticket',
       note: 'E-commerce · Zendesk · per resolved',
-      time: '41 sec', saved: '11 min', billed: 'A$1.85',
+      time: '41 sec', saved: '11 min',
       lines: [
         {t:'14:08:02', k:'sys', body:"New ticket #28411 · subject: <strong>“Wrong size — need refund”</strong> · customer: Liam W."},
         {t:'14:08:03', k:'sys', body:'Reading <strong>order.history</strong> · order #B-99281 · delivered 2 days ago'},
@@ -377,13 +377,13 @@
         {t:'14:08:25', k:'you', body:"No, that's super quick, thanks!"},
         {t:'14:08:27', k:'agent', body:"You're welcome. Ticket closing — have a great rest of your day."},
         {t:'14:08:43', k:'sys', body:'Ticket resolved · CSAT request sent · SLA: under 5 min ✓'},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 refund resolved end-to-end', price:'A$1.85'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 refund resolved end-to-end'}
       ]
     },
     invoice: {
       url: 'eraproof ops / live / invoice-recon',
       note: 'Finance · AP automation · per processed',
-      time: '38 sec', saved: '14 min', billed: 'A$0.85',
+      time: '38 sec', saved: '14 min',
       lines: [
         {t:'07:11:04', k:'sys', body:'Inbox · invoice email from <strong>Northbay Logistics</strong> · PDF attached'},
         {t:'07:11:05', k:'sys', body:'Reading <strong>invoice.pdf</strong> · vendor: Northbay · #NB-44821 · A$3,840.00 · 14 line items'},
@@ -396,13 +396,13 @@
         {t:'07:11:18', k:'agent', body:'Slack ping to R. Patel — invoice ready for one-click approval. ETA-to-pay: 2 business days.'},
         {t:'07:11:19', k:'sys', body:'Calling <strong>slack.dm</strong> · sent · audit trail: pdf + match + gl + approver'},
         {t:'07:11:42', k:'sys', body:'Run complete · SLA: under 60 sec ✓'},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 invoice processed end-to-end', price:'A$0.85'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 invoice processed end-to-end'}
       ]
     },
     claims: {
       url: 'eraproof ops / live / claims-fnol',
       note: 'Insurance · FNOL · 24/7 intake',
-      time: '2 min 12 sec', saved: '22 min', billed: 'A$6.80',
+      time: '2 min 12 sec', saved: '22 min',
       lines: [
         {t:'23:14:51', k:'sys', body:'Inbound call · after-hours · caller-id matched to <strong>James T.</strong> · policy PV-882-441 active'},
         {t:'23:14:52', k:'agent', body:"You've reached Pacific Insurance after-hours claims. I'm the assistant — I can see your policy. How can I help?"},
@@ -422,13 +422,13 @@
         {t:'23:15:48', k:'you', body:"No, that's really helpful, thank you."},
         {t:'23:15:49', k:'agent', body:"You're welcome. Take care, James."},
         {t:'23:17:03', k:'sys', body:'Call complete · transcript + summary filed to carrier system · SLA: structured in under 3 min ✓'},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 first-notice-of-loss intake', price:'A$6.80'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 first-notice-of-loss intake'}
       ]
     },
     recruit: {
       url: 'eraproof ops / live / hr-screen',
       note: 'HR · phone screening · per screen',
-      time: '15 min', saved: '40 min', billed: 'A$8.40',
+      time: '15 min', saved: '40 min',
       lines: [
         {t:'11:30:00', k:'sys', body:'Outbound call · candidate <strong>Sara M.</strong> · role: Senior Backend Engineer · req #R-7188'},
         {t:'11:30:04', k:'agent', body:"Hi Sara, this is the assistant from Northwind Tech — calling for your scheduled 15-minute screen for the Senior Backend role. Is now still a good time?"},
@@ -448,13 +448,13 @@
         {t:'11:44:50', k:'sys', body:'Writing to <strong>ats.candidate</strong> · score 21/25 · recommend: proceed to on-site'},
         {t:'11:44:51', k:'sys', body:'Calendar invite drafted · onsite Thu 14:00 · awaiting hiring manager approval'},
         {t:'11:45:02', k:'sys', body:'Slack DM to hiring manager · summary + recommended slot'},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 candidate screened, scored, routed', price:'A$8.40'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 candidate screened, scored, routed'}
       ]
     },
     dispatch: {
       url: 'eraproof ops / live / dispatch-voice',
       note: 'Logistics · driver hotline · 24/7',
-      time: '1 min 04', saved: '12 min', billed: 'A$0.42',
+      time: '1 min 04', saved: '12 min',
       lines: [
         {t:'04:18:22', k:'sys', body:'Inbound call · driver hotline · matched to <strong>Marko V.</strong> · run #R-2241 (Melb metro)'},
         {t:'04:18:23', k:'agent', body:'Dispatch — go ahead, Marko.'},
@@ -467,13 +467,13 @@
         {t:'04:18:45', k:'you', body:'Champion. What about the Coles drop after?'},
         {t:'04:18:47', k:'agent', body:"Still inside its window even with the delay — no change needed. Drive safe out there."},
         {t:'04:19:26', k:'sys', body:'Call ended · exception logged on run #R-2241 · on-call human not required ✓'},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 delivery exception handled end-to-end', price:'A$0.42'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 delivery exception handled end-to-end'}
       ]
     },
     realestate: {
       url: 'eraproof ops / live / enquiry-desk',
       note: 'Real estate · portal lead · after-hours',
-      time: '3 min 40', saved: '25 min', billed: 'A$3.20',
+      time: '3 min 40', saved: '25 min',
       lines: [
         {t:'21:42:10', k:'sys', body:'New portal lead · realestate.com.au · listing <strong>14 Birch St</strong> · enquirer: Hannah L.'},
         {t:'21:42:11', k:'sys', body:'Reading <strong>lead.message</strong> · "Is this still available? Could we see it this weekend?"'},
@@ -484,13 +484,13 @@
         {t:'21:58:44', k:'agent', body:"Locked in — <strong>Saturday 10:20 at 14 Birch St</strong>. You'll get a reminder Saturday morning; parking is easiest on Elm Court. Looking forward to it."},
         {t:'21:58:46', k:'sys', body:'Writing <strong>crm.inspection</strong> · booked · reminder scheduled · lead scored: HOT'},
         {t:'21:58:47', k:'sys', body:"Agent's morning brief updated · 1 new inspection · buyer profile attached"},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 inspection booked from a cold lead', price:'A$3.20'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 inspection booked from a cold lead'}
       ]
     },
     expense: {
       url: 'eraproof ops / live / expense-filing',
       note: 'Back-office · expenses · per filed',
-      time: '19 sec', saved: '7 min', billed: 'A$0.30',
+      time: '19 sec', saved: '7 min',
       lines: [
         {t:'12:31:05', k:'sys', body:'Photo received via Slack from <strong>Dana K.</strong> · receipt.jpg'},
         {t:'12:31:06', k:'sys', body:'Reading <strong>receipt</strong> · Nobu Melbourne · A$184.30 · 4 covers · yesterday 19:45'},
@@ -500,7 +500,7 @@
         {t:'12:31:13', k:'sys', body:'Writing <strong>expensify.report</strong> · submitted · approver: M. Chen'},
         {t:'12:31:14', k:'agent', body:'Done, Dana — A$184.30 filed under the Acme dinner, sitting with Mei for approval. Nothing else needed from you.'},
         {t:'12:31:24', k:'sys', body:'Run complete · SLA: under 60 sec ✓'},
-        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 expense filed &amp; policy-checked', price:'A$0.30'}
+        {t:'', k:'win', body:'<strong>Outcome shipped:</strong> 1 expense filed &amp; policy-checked'}
       ]
     }
   };
@@ -522,7 +522,7 @@
     var el = document.createElement('div');
     el.className = 'line ' + line.k;
     if(line.k === 'win'){
-      el.innerHTML = '<span class="body">' + line.body + '</span><span class="price">' + line.price + '</span>';
+      el.innerHTML = '<span class="body">' + line.body + '</span>';
     } else {
       el.innerHTML = '<span class="t">' + line.t + '</span><span class="body">' + line.body + '</span>';
     }
@@ -579,7 +579,7 @@
         if(line.k === 'win'){
           mTime.textContent = s.time;
           mSaved.innerHTML = '<em>' + s.saved + '</em>';
-          mBilled.innerHTML = '<em>' + s.billed + '</em>';
+          mBilled.innerHTML = '<em>1</em>';
         }
       }, lAt));
       at += dwell;

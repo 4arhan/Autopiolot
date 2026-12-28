@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Sora:wght@300..700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=12">
+<link rel="stylesheet" href="assets/app.css?v=13">
 <style>
 
 /* Plan cards */
-.plan-price { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+.plan-price { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
 .plan-price .cur { font-size: 0.5em; color: var(--muted); font-weight: 600; vertical-align: 22%; margin-right: 2px; }
 .plan-unit { font-family: var(--sans); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; }
 .plan-flag { border-color: var(--acc-line); box-shadow: 0 0 0 1px var(--acc-line); }
@@ -113,10 +113,6 @@
           <span class="when">Live · billed monthly</span>
         </article>
       </div>
-      <div class="card reveal" style="margin-top:16px">
-        <span class="kicker">Worked example · invoice processing</span>
-        <p style="font-size:15.5px;max-width:74ch">Our invoice coder reads a supplier PDF, codes it to the right GL account and posts it to your ERP for <em>A$0.85 per invoice</em>. At 4,000 invoices a month that's A$3,400 — a fraction of a loaded back-office hire, with no idle time, no leave cover and no charge for the invoices that bounce.</p>
-      </div>
     </div>
   </section>
 
@@ -132,7 +128,7 @@
         <article class="card">
           <span class="kicker">01 · Subscription</span>
           <h3>Retainer</h3>
-          <div><span class="plan-price"><span class="cur">A$</span>9,800</span><div class="plan-unit">/ month · from · billed monthly</div></div>
+          <div><span class="plan-price">Fixed monthly fee</span><div class="plan-unit">quoted after the audit · billed monthly</div></div>
           <p>A flat monthly fee for teams that need a single, predictable line item — enterprise procurement and public-sector contracts.</p>
           <ul class="checks">
             <li>Up to 3 agents running in parallel</li>
@@ -147,7 +143,7 @@
         <article class="card plan-flag">
           <span class="kicker" style="color:var(--acc-3)">02 · Outcome · Flagship</span>
           <h3>Per-outcome</h3>
-          <div><span class="plan-price"><span class="cur">A$</span>0.40<span style="font-size:0.5em;color:var(--muted)"> – A$12</span></span><div class="plan-unit">/ outcome · tiered by complexity · zero base fee</div></div>
+          <div><span class="plan-price">Per finished job</span><div class="plan-unit">priced by complexity · zero base fee</div></div>
           <p>Our default. You pay only when an outcome ships and passes the SLA. If we miss, you don't pay.</p>
           <ul class="checks">
             <li>Pay only for SLA-passing outcomes</li>
@@ -162,7 +158,7 @@
         <article class="card">
           <span class="kicker">03 · Hybrid</span>
           <h3>Base + outcome</h3>
-          <div><span class="plan-price"><span class="cur">A$</span>1,800</span><div class="plan-unit">/ mo base · + A$1.95 – A$8 / outcome</div></div>
+          <div><span class="plan-price">Base + per job</span><div class="plan-unit">small monthly base · lower rate per outcome</div></div>
           <p>A small monthly base keeps agents warm-pathed, in exchange for a discounted per-outcome rate. Most clients migrate here around month three.</p>
           <ul class="checks">
             <li>Up to 35% off the per-outcome rate</li>
@@ -201,7 +197,7 @@
       <div class="shead reveal">
         <span class="eyebrow">Per-outcome vs. per-token</span>
         <h2 class="h2">Most AI vendors bill per token. We bill per <em>finished job</em>.</h2>
-        <p class="lede">Token-metered AI charges you twice: once when the model makes a mistake, and again when you re-run it. We absorb that risk. A patient intake costs A$0.40 — completed, audited, filed. If the agent misses SLA, it's not on your invoice. That's a commercial guarantee, not a marketing line.</p>
+        <p class="lede">Token-metered AI charges you twice: once when the model makes a mistake, and again when you re-run it. We absorb that risk. You pay for a patient intake only once it is completed, audited and filed. If the agent misses SLA, it's not on your invoice. That's a commercial guarantee, not a marketing line.</p>
       </div>
       <div class="compare reveal">
         <div class="them">
@@ -285,7 +281,7 @@
         </details>
         <details>
           <summary>Can you build a bespoke agent — and who owns the IP?</summary>
-          <div class="a">Inside our thirteen verticals, usually yes: bespoke agents carry a one-time build fee of A$18k–A$48k plus a per-outcome price agreed in the audit. Outside them, we'll politely decline. You own the agent weights trained on your data, the logs, and everything the agent produces; we own the base framework. On exit, your agent runs on your infrastructure without us.</div>
+          <div class="a">Inside our thirteen verticals, usually yes: bespoke agents carry a one-time build fee plus a per-outcome price, both agreed in the audit. Outside them, we'll politely decline. You own the agent weights trained on your data, the logs, and everything the agent produces; we own the base framework. On exit, your agent runs on your infrastructure without us.</div>
         </details>
       </div>
     </div>

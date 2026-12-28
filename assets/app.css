@@ -415,7 +415,7 @@ section.section--soft {
 @keyframes blink { 50% { opacity: .35; } }
 .console-head, .console-row {
   display: grid;
-  grid-template-columns: 64px 1fr 70px 56px;
+  grid-template-columns: 64px 1fr 64px;
   gap: 10px; align-items: center;
   padding: 11px 16px;
 }
@@ -900,7 +900,6 @@ section.section--soft {
 }
 @media (max-width: 420px) {
   .console-head, .console-row { grid-template-columns: 54px 1fr 58px; }
-  .console-row .s { display: none; }
 }
 
 /* =========================================================
