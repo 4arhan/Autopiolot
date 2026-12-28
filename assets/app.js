@@ -23,3 +23,28 @@
   window.addEventListener('scroll', check, { passive: true });
   check();
 })();
+
+/* Long catalogue grids show six cards first, with a button for the rest */
+(function () {
+  var page = (location.pathname.split('/').pop() || '').toLowerCase();
+  if (page !== 'solutions.html' && page !== 'cases.html') return;
+  document.querySelectorAll('.grid.grid-3').forEach(function (g) {
+    var n = g.querySelectorAll(':scope > .card').length;
+    if (n <= 6) return;
+    g.classList.add('is-clamped');
+    var row = document.createElement('div');
+    row.className = 'more-row';
+    var b = document.createElement('button');
+    b.className = 'btn btn-ghost';
+    b.innerHTML = 'Show all ' + n + ' <span class="ar">↓</span>';
+    b.addEventListener('click', function () { g.classList.remove('is-clamped'); row.remove(); });
+    row.appendChild(b);
+    g.insertAdjacentElement('afterend', row);
+  });
+  /* if the link points at a hidden card, open its grid */
+  if (location.hash) {
+    var t = document.querySelector(location.hash);
+    var g = t && t.closest && t.closest('.grid.is-clamped');
+    if (g) { g.classList.remove('is-clamped'); if (g.nextElementSibling && g.nextElementSibling.className === 'more-row') g.nextElementSibling.remove(); t.scrollIntoView(); }
+  }
+})();
