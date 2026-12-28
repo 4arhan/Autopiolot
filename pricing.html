@@ -4,39 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — Eraproof · Pay per outcome, not per token</title>
-<meta name="description" content="Eraproof pricing: pay per finished, SLA-passing outcome — never per seat or token. Published AUD rate card, three plans, and a free two-week audit to price your workflow.">
+<meta name="description" content="Eraproof pricing: pay per finished, SLA-passing outcome — never per seat or token. Three plans and a free two-week audit to price your workflow.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Sora:wght@300..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css?v=12">
 <style>
-/* Rate-card table */
-.rates { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; }
-.rates-row {
-  display: grid;
-  grid-template-columns: 150px 1fr 130px 110px;
-  gap: 14px; align-items: center;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--line-faint);
-  font-size: 14.5px;
-}
-.rates-row:last-child { border-bottom: 0; }
-.rates-row.head {
-  font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--muted); font-weight: 600;
-  background: var(--bg-soft-2); border-bottom: 1px solid var(--line);
-}
-.rates-row .vert { font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--acc-3); font-weight: 600; }
-.rates-row .job { font-weight: 600; }
-.rates-row .job span { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 1px; }
-.rates-row .unit { font-family: var(--sans); font-size: 12px; color: var(--muted); text-align: right; }
-.rates-row .price { font-weight: 700; color: var(--acc-3); text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 720px) {
-  .rates-row { grid-template-columns: 1fr 90px; padding: 13px 16px; }
-  .rates-row .vert, .rates-row .unit { display: none; }
-  .rates-row .job span::after { content: ""; }
-}
+
 /* Plan cards */
 .plan-price { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
 .plan-price .cur { font-size: 0.5em; color: var(--muted); font-weight: 600; vertical-align: 22%; margin-right: 2px; }
@@ -142,37 +117,6 @@
         <span class="kicker">Worked example · invoice processing</span>
         <p style="font-size:15.5px;max-width:74ch">Our invoice coder reads a supplier PDF, codes it to the right GL account and posts it to your ERP for <em>A$0.85 per invoice</em>. At 4,000 invoices a month that's A$3,400 — a fraction of a loaded back-office hire, with no idle time, no leave cover and no charge for the invoices that bounce.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ========== SAMPLE RATE CARD ========== -->
-  <section class="section">
-    <div class="wrap">
-      <div class="shead reveal">
-        <span class="eyebrow">Sample rate card · published in AUD</span>
-        <h2 class="h2">Starting rates across <em>thirteen verticals</em>.</h2>
-        <p class="lede">These are starting rates before volume tiers and hybrid discounts. Every rate is in writing, every invoice itemised, every SLA miss auto-credited. Runs on our in-house AI cloud, or inside your VPC, data centre or air-gapped enclave — built for large enterprise and federal/government workloads.</p>
-      </div>
-      <div class="rates reveal">
-        <div class="rates-row head"><span class="vert">Vertical</span><span>Agent / outcome</span><span class="unit">Unit</span><span class="price" style="color:var(--muted)">From</span></div>
-        <div class="rates-row"><span class="vert">Healthcare</span><span class="job">Patient intake normaliser<span>Fax / PDF / email → structured</span></span><span class="unit">per intake</span><span class="price">A$1.80</span></div>
-        <div class="rates-row"><span class="vert">Healthcare</span><span class="job">ICD / CPT coder<span>Note → coded claim</span></span><span class="unit">per claim</span><span class="price">A$2.20</span></div>
-        <div class="rates-row"><span class="vert">Legal</span><span class="job">Discovery tagger<span>Privilege · relevance · issue-code</span></span><span class="unit">per 1k docs</span><span class="price">A$68</span></div>
-        <div class="rates-row"><span class="vert">Legal</span><span class="job">Contract diligence<span>Redline · risk flags · summary</span></span><span class="unit">per contract</span><span class="price">A$24</span></div>
-        <div class="rates-row"><span class="vert">Finance</span><span class="job">Reconciliation agent<span>Bank · card · Stripe · wallet</span></span><span class="unit">per entry</span><span class="price">A$0.41</span></div>
-        <div class="rates-row"><span class="vert">Finance</span><span class="job">Invoice coder<span>PDF · email → ERP with GL code</span></span><span class="unit">per invoice</span><span class="price">A$0.85</span></div>
-        <div class="rates-row"><span class="vert">Real estate</span><span class="job">Listing copywriter<span>Features · photos → copy</span></span><span class="unit">per listing</span><span class="price">A$4.40</span></div>
-        <div class="rates-row"><span class="vert">Real estate</span><span class="job">Lease abstractor<span>Key dates · rent review · options</span></span><span class="unit">per lease</span><span class="price">A$14.00</span></div>
-        <div class="rates-row"><span class="vert">E-commerce</span><span class="job">Refund &amp; dispute agent<span>Policy-aware · tone-matched</span></span><span class="unit">per resolved</span><span class="price">A$3.80</span></div>
-        <div class="rates-row"><span class="vert">E-commerce</span><span class="job">Chargeback fighter<span>Evidence pack · submission</span></span><span class="unit">per pack</span><span class="price">A$22.00</span></div>
-        <div class="rates-row"><span class="vert">HR &amp; hiring</span><span class="job">CV shortlister<span>JD-aligned · bias-audited</span></span><span class="unit">per CV</span><span class="price">A$0.60</span></div>
-        <div class="rates-row"><span class="vert">HR &amp; hiring</span><span class="job">Onboarding dispatcher<span>Docs · systems · first-week agenda</span></span><span class="unit">per hire</span><span class="price">A$28.00</span></div>
-        <div class="rates-row"><span class="vert">Marketing</span><span class="job">Campaign variant engine<span>Hero · social · email · SMS</span></span><span class="unit">per variant</span><span class="price">A$2.20</span></div>
-        <div class="rates-row"><span class="vert">Marketing</span><span class="job">Blog drafter<span>Outline · draft · SEO · cited</span></span><span class="unit">per post</span><span class="price">A$26.00</span></div>
-        <div class="rates-row"><span class="vert">Manufacturing</span><span class="job">Work-order reconciler<span>Plan vs actual · delta · cause</span></span><span class="unit">per WO</span><span class="price">A$0.95</span></div>
-        <div class="rates-row"><span class="vert">Manufacturing</span><span class="job">CAPA writer<span>Root-cause · corrective actions</span></span><span class="unit">per CAPA</span><span class="price">A$34.00</span></div>
-      </div>
-      <p class="note center" style="margin-top:20px">Starting rates · volume tiers &amp; hybrid discounts apply · <a href="solutions.html" style="color:var(--acc-3);font-weight:600">See the full agent catalogue →</a></p>
     </div>
   </section>
 
@@ -294,7 +238,7 @@
         <article class="card">
           <span class="pill">Predictable unit cost</span>
           <h3>Forecast = volume × rate.</h3>
-          <p>One published rate per outcome, fixed in the contract and re-indexed only at quarterly review. Your monthly spend is simple arithmetic — no token meters, no overage surprises.</p>
+          <p>One agreed rate per outcome, fixed in the contract and re-indexed only at quarterly review. Your monthly spend is simple arithmetic — no token meters, no overage surprises.</p>
         </article>
         <article class="card">
           <span class="pill">Zero idle spend</span>
@@ -329,7 +273,7 @@
         </details>
         <details>
           <summary>Do you pass on inference or model costs?</summary>
-          <div class="a">No. Token cost is our problem, not yours. If models get cheaper, we keep the margin — and lower the published rate card at the next quarterly review. We publish the rate-card change history so you can hold us to it.</div>
+          <div class="a">No. Token cost is our problem, not yours. Your price per outcome is fixed in your contract and does not move with model costs.</div>
         </details>
         <details>
           <summary>What are the minimum term, exit terms and minimum volume?</summary>
@@ -337,11 +281,11 @@
         </details>
         <details>
           <summary>Is the audit really free? And what currency do you invoice in?</summary>
-          <div class="a">The audit is free whether you hire us, hire someone else, or do nothing — capped at 18 per quarter, first-come, first-served. Default pricing is AUD; we publish USD and GBP rate cards (converted monthly at OANDA mid) and invoice in your base currency so you don't eat FX volatility. Gulf engagements are priced in AED or SAR.</div>
+          <div class="a">The audit is free whether you hire us, hire someone else, or do nothing — capped at 18 per quarter, first-come, first-served. Default pricing is AUD; we can quote in USD or GBP and invoice in your base currency so you don't eat FX volatility. Gulf engagements are priced in AED or SAR.</div>
         </details>
         <details>
           <summary>Can you build a bespoke agent — and who owns the IP?</summary>
-          <div class="a">Inside our thirteen verticals, usually yes: bespoke agents carry a one-time build fee of A$18k–A$48k plus the same per-outcome rate card. Outside them, we'll politely decline. You own the agent weights trained on your data, the logs, and everything the agent produces; we own the base framework. On exit, your agent runs on your infrastructure without us.</div>
+          <div class="a">Inside our thirteen verticals, usually yes: bespoke agents carry a one-time build fee of A$18k–A$48k plus a per-outcome price agreed in the audit. Outside them, we'll politely decline. You own the agent weights trained on your data, the logs, and everything the agent produces; we own the base framework. On exit, your agent runs on your infrastructure without us.</div>
         </details>
       </div>
     </div>
